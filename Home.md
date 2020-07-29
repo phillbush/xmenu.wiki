@@ -25,11 +25,18 @@ The options are as follows:
 	menu narrower.
 
 * **-p** *position*
-
 	Set the position to spawn xmenu.  Without this option, xmenu spawns
-	next to the cursor.  *position* is a string of the form **INTxINT**,
+	next to the cursor.  *position* is a string of the form `INTxINT[:MONITOR]`,
 	where the first INT is the x position and the second INT is the y
-	position.
+	position.  The monitor part between brackets is optional. `MONITOR`
+	can be a number from 0 to the number of monitors minus 1; or it can
+	be a string like `current` or `cursor`.  If present, the monitor
+	specifies that the position is relative to the upper left corner of
+	that monitor. If `MONITOR` is `current` or `cursor`, the monitor to
+	be used is that where the cursor is in.  For example, `-p 0x0:cursor`
+	specifies that **xmenu** must spawn at the position `0x0` of the
+	monitor where the cursor is in.  And `-p 100x500:0` specifies that
+	**xmenu** must spawn at the position `100x500` of the monitor `0`.
 
 * **-w**
 
