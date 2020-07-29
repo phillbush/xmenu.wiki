@@ -25,6 +25,7 @@ The options are as follows:
 	menu narrower.
 
 * **-p** *position*
+
 	Set the position to spawn xmenu.  Without this option, xmenu spawns
 	next to the cursor.  *position* is a string of the form `INTxINT[:MONITOR]`,
 	where the first INT is the x position and the second INT is the y
