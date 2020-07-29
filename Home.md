@@ -102,7 +102,9 @@ understands the following X resources.
 
 * **xmenu.font**
 
-  The font in which the labels should be drawn.
+  The fonts in which the labels should be drawn.
+  Multiple fonts can be added as fallback fonts;
+  they must be separated by a comma.
 
 * **xmenu.background**
 
