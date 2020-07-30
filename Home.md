@@ -173,12 +173,12 @@ creating a command to be run by the shell.
     Applications
     	IMG:./web.png	Web Browser	firefox
     	IMG:./gimp.png	Image editor	gimp
-    Terminal (xterm)				xterm
-    Terminal (urxvt)				urxvt
-    Terminal (st)					st
+    Terminal (xterm)			xterm
+    Terminal (urxvt)			urxvt
+    Terminal (st)				st
     
-    Shutdown						poweroff
-    Reboot						reboot
+    Shutdown				poweroff
+    Reboot					reboot
     EOF
 
 For example, by selecting “Applications”, a new menu will appear.
