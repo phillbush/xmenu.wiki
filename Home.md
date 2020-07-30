@@ -19,10 +19,8 @@ The options are as follows:
 
 * **-i**
 
-	Disable icons.  **xmenu** allocates a space at the left side of the
-	menu for the icons; if there is no icon, then this space will be
-	blank.  Setting the **-i** option removes this space, making the
-	menu narrower.
+	Disable icons.
+	This makes xmenu loading faster when not using icons.
 
 * **-p** *position*
 
