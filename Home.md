@@ -17,6 +17,15 @@ and outputs the item selected to stdout.
 
 The options are as follows:
 
+
+* **-f**
+
+	Make glyphs align based solely on the first font specified.
+	Without this option, glyphs are aligned based on the font in which they are found.
+	This option may correct alignment of CJK glyphs
+	if a CJK font is specified after a Latin font,
+	but may break the alignment of other glyphs in some cases.
+
 * **-i**
 
 	Disable icons.
