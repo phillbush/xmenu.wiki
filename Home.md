@@ -6,7 +6,7 @@
 
 ## SYNOPSIS
 
-**xmenu** [**-iw**] [**p** *position*] [*title*]
+**xmenu** [**-fiw**] [**p** *position*] [*title*]
 
 ## DESCRIPTION
 
