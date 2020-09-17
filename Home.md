@@ -79,7 +79,16 @@ is controlled by the mouse,
 but can also be controlled by the keyboard.
 Items can be selected using the arrow keys,
 Tab (with and without Shift),
+Home, End,
 Enter and Esc.
+
+* **Home**
+
+  Select the first item in the menu.
+
+* **End**
+
+  Select the last item in the menu.
 
 * **Down**, **Tab**
 
@@ -100,6 +109,10 @@ Enter and Esc.
 * **Esc**
 
   Go to the menu above or exit xmenu.
+
+Additional key bindings can be set at compile time by changing the
+`config.h`
+file.
 
 ## RESOURCES
 
