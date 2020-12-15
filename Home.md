@@ -115,6 +115,9 @@ Additional key bindings can be set at compile time by changing the **config.h** 
 * **xmenu.separatorWidth** 
 
   The size in pixels of the item separator. 
+* **xmenu.alignment** 
+
+  If set to ****left**** , ****center**** , or ****right**** , text is aligned to the left, center, or right of the menu, respectively. By default, text is aligned to the left. 
 
 ## EXAMPLES
 
