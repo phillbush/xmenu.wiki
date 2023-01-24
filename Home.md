@@ -7,7 +7,7 @@ xmenu - menu utility for X
 
 ## SYNOPSIS
 
-**xmenu** [**-irw**] [**-p** _position_] [_title_] 
+**xmenu** [**-irw**] [**-p** _position_] [**-x|-X** [_modifier-_]_button_] [_title_] 
 
 ## DESCRIPTION
 
@@ -26,6 +26,12 @@ The options are as follows:
 * **-w** 
 
   Asks the window manager to draw a border around the menus. This option may be buggy in some window managers, specially tiled ones that do not respect window hints. 
+* **-x** [_mod_-]_button_ 
+
+  This option requires an argument of the form _mod_-_button_ or _button_; where _mod_ is **Mod1** to **Mod5**, or **Alt** (equivalent to **Mod1**), or **Super** (equivalent to **Mod4**); and _button_ is the number of a mouse button. When this option is used, **pmenu** listens to button presses on the root window, and shows the pie menu when the given button is pressed, together with the given modifier, on the root window. For example, invoking **pmenu** with the option **-x Super-3** makes a menu open when clicking with the third mouse button on the root window, or when clicking with the third mouse button together with the Super (Mod4) modifier on any window. This option makes **pmenu** run continuously; so it should be used when **pmenu** is invoked in background on a X startup file (like **~/.xinitrc** ). 
+* **-X** [_mod_-]_button_ 
+
+  Just like **-x**, but also pass the click to the root window (for the window manager to use it, for example). This option is incompatible with **-x**. 
 
 Each item read from stdin has the following format: 
 
@@ -39,7 +45,7 @@ That means that each item is composed by tabs, followed by an optional image spe
 
 The initial tabs indicate the menu hierarchy: items indented with a tab is shown in a submenu of the preceding item not indented. An item without initial tabs is a top-level item. 
 
-The image is a string of the form "IMG:/path/to/image.png". It specifies a image to be shown as icon at the left of the entry. 
+The image is a string of the form "IMG:/path/to/image.png". It specifies the path to a image file to be shown as icon at the left of the entry. If the path does not begin with "/", "./" or "../", the file is searched on the paths specified in the **ICONPATH** environment variable. 
 
 The label is the string that will be shown as a item in the menu. An item without label is considered a separator and is drawn as a thin line in the menu separating the item above from the item below. 
 
@@ -51,19 +57,25 @@ If the argument _title_ is given, the title of the menu window is set to it.
 
 ## USAGE
 
-**xmenu** is controlled by the mouse, but can also be controlled by the keyboard. Items can be selected using the arrow keys, Tab (with and without Shift), Home, End, Enter and Esc, and 1-9 keys. 
+**xmenu** is controlled by the mouse, but can also be controlled by the keyboard. Items can be selected using the arrow keys, Tab (with and without Shift), Home, End, Enter and Esc, and 1-9 keys. Items can also be selected by typing the first several characters in it. 
 * **Home** 
 
   Select the first item in the menu. 
 * **End** 
 
   Select the last item in the menu. 
-* **Down** ,  **Tab** 
+* **Down** 
 
   Cycle through the items in the regular direction. 
-* **Up** ,  **Shift-Tab** 
+* **Tab** 
+
+  Cycle through the items in the regular direction. When the type-to-select feature is active, cycle through matching items instead. 
+* **Up** 
 
   Cycle through the items in the reverse direction. 
+* **Shift-Tab** 
+
+  Cycle through the items in the reverse direction. When the type-to-select feature is active, cycle through matching items instead. 
 * **Right** ,  **Enter** 
 
   Select the highlighted item. 
@@ -73,6 +85,8 @@ If the argument _title_ is given, the title of the menu window is set to it.
 * **Esc** 
 
   Go to the menu above or exit xmenu. 
+
+**xmenu** features the type-to-select selecting style, where typing a string will select the first item matching it. 
 
 Additional key bindings can be set at compile time by changing the **config.h** file. 
 
@@ -118,6 +132,19 @@ Additional key bindings can be set at compile time by changing the **config.h** 
 * **xmenu.alignment** 
 
   If set to ****left**** , ****center**** , or ****right**** , text is aligned to the left, center, or right of the menu, respectively. By default, text is aligned to the left. 
+* **xmenu.maxItems** 
+
+  Maximum number of items to be displayed in a menu. If more a menu has more than this number of items, they will be scrolled with arrow buttons. 
+
+## ENVIRONMENT
+
+The following environment variables affect the execution of **pmenu**. 
+* **DISPLAY** 
+
+  The display to start **pmenu** on. 
+* **ICONPATH** 
+
+  A colon-separated list of directories used to search for the location of image files. 
 
 ## EXAMPLES
 
@@ -127,7 +154,7 @@ The following script illustrates the use of **xmenu**. The output is redirected 
 ```
 #!/bin/sh
 
-cat <<EOF | xmenu | sh &
+xmenu <<EOF | sh &
 Applications
 	IMG:./web.png	Web Browser	firefox
 	IMG:./gimp.png	Image editor	gimp
