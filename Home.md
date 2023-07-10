@@ -1,175 +1,319 @@
-# XMENU(1)
+XMENU(1) - General Commands Manual
+
+# NAME
+
+**xmenu** - menu utility for X
+
+# SYNOPSIS
+
+**xmenu**
+\[**-w**]
+\[**-N**&nbsp;*name*]
+\[**-p**&nbsp;*position*]
+\[*title*]
+
+# DESCRIPTION
+
+**xmenu**
+is a menu for X.
+It reads a list of newline-separateditems from standard input;
+shows a menu for the user to select one of the items;
+and writes the selected item into standard output.
+
+The options are as follows:
+
+**-N** *name*
+
+> Specifiy the
+> **res\_name**
+> member of the
+> XClassHint(3)
+> property.
+> Ar name
+> is used to retrieve resources.
+> If not specified, defaults to the command that
+> **xmenu**
+> was invoked as
+> (that is, the
+> basename(3)
+> of its
+> **argv\[0]**).
 
+**-p** *position*
 
-## NAME
+> Set the position to spawn
+> **xmenu**.
+> Without this option,
+> **xmenu**
+> spawns next to the cursor.
+> Position is a string of the form
+> **GEOMETRY\[:MONITOR]**,
+> where
+> **GEOMETRY**
+> is a geometry parsed by
+> XParseGeometry(3).
+> **MONITOR**
+> is the number of the monitor the geometry is relative to (counting from 0);
+> it can instead be a string like
+> "**current**"
+> or
+> "**cursor**",
+> specifyingthe monitor where the cursor is on.
 
-xmenu - menu utility for X 
+**-w**
 
-## SYNOPSIS
+> Asks the window manager to draw a border around the menu.
+> This makes
+> **xmenu**
+> start torn off.
 
-**xmenu** [**-irw**] [**-p** _position_] [**-x|-X** [_modifier-_]_button_] [_title_] 
+Each item read from standard input has the following format
+(bracket groups optional elements):
 
-## DESCRIPTION
+	[TABS] [IMAGE TABS] LABEL [TABS OUTPUT] NEWLINE
 
-**xmenu** is a menu for X, it reads a list of newline-separated items from stdin, shows a menu for the user to select one of the items, and outputs the item selected to stdout. 
+or
 
-The options are as follows: 
-* **-i** 
+	[TABS] [:] NEWLINE
 
-  Disable icons. This makes xmenu loading faster when not using icons. 
-* **-p**  _position_ 
+The components are as follows:
 
-  Set the position to spawn xmenu. Without this option, xmenu spawns next to the cursor. _position_ is a string of the form **INTxINT[:MONITOR]**, where the first INT is the x position and the second INT is the y position. The monitor part between brackets is optional. **MONITOR** can be a number from 0 to the number of monitors minus 1; or it can be a string like **current** or **cursor**. If present, the monitor specifies that the position is relative to the upper left corner of that monitor. If **monitor** is **current** or **cursor**, the monitor to be used is that where the cursor is in. For example, **-p 0x0:cursor** specifies that **xmenu** must spawn at the position 0x0 of the monitor where the cursor is in. And **-p 100x500:0** specifies that **xmenu** must spawn at the position 100x500 of the monitor 0. 
-* **-r** 
+*	The initial tabs indicate the menu hierarchy:
+	items indented with a tab are placed in a submenu of the preceding item not indented.
+	An item without initial tabs is a top-level item.
 
-  If this option is set, the right mouse button is disabled; so pressing it will not trigger any menu item. 
-* **-w** 
+*	The image is a string of the form
+	"**IMG:/path/to/image.png**".
+	It specifies the path to an image file to be shown as icon at the left of the entry.
+	If the path does not begin with
+	"*/*",
+	"*./*",
+	or
+	"*../*",
+	the file is searched on the paths specified in the
+	`ICONPATH`
+	environment variable.
 
-  Asks the window manager to draw a border around the menus. This option may be buggy in some window managers, specially tiled ones that do not respect window hints. 
-* **-x** [_mod_-]_button_ 
+*	The label is the string that will be shown as an item in the menu.
+	An item without label or with a single colon
+	(**:**)
+	as label is considered a separator and is drawn as a thin line in the menu
+	separating the item above from the item below.
 
-  This option requires an argument of the form _mod_-_button_ or _button_; where _mod_ is **Mod1** to **Mod5**, or **Alt** (equivalent to **Mod1**), or **Super** (equivalent to **Mod4**); and _button_ is the number of a mouse button. When this option is used, **pmenu** listens to button presses on the root window, and shows the pie menu when the given button is pressed, together with the given modifier, on the root window. For example, invoking **pmenu** with the option **-x Super-3** makes a menu open when clicking with the third mouse button on the root window, or when clicking with the third mouse button together with the Super (Mod4) modifier on any window. This option makes **pmenu** run continuously; so it should be used when **pmenu** is invoked in background on a X startup file (like **~/.xinitrc** ). 
-* **-X** [_mod_-]_button_ 
+*	The output is the string that will be output after selecting the item.
+	If an item does not have tabs after the label, its label is used as its output.
+	If the output is empty or is a colon
+	(**:**),
+	the item cannot be selected.
 
-  Just like **-x**, but also pass the click to the root window (for the window manager to use it, for example). This option is incompatible with **-x**. 
+*	The newline terminates the item specification.
 
-Each item read from stdin has the following format: 
+If the argument
+*title*
+is given, the title of the menu window is set to it.
 
+# USAGE
 
-```
-ITEM := [TABS] [[IMAGE TABS] LABEL [TABS OUTPUT]] NEWLINE
-```
+**xmenu**
+is controlled by the mouse, but can also be controlled by the keyboard.
+Items can be selected using the arrow keys.
+Tab (with and without Shift), Home, End, Enter and Esc, and 1-9 keys.
+Itams can also be selected by typing the first several characters in it.
 
+**Down**
 
-That means that each item is composed by tabs, followed by an optional image specification, followed by tabs followed by a label, followed by more tabs, followed by an output, and ended by a newline.  Brackets group optional elements. 
+> Cycle through the items in the regular direction.
 
-The initial tabs indicate the menu hierarchy: items indented with a tab is shown in a submenu of the preceding item not indented. An item without initial tabs is a top-level item. 
+**End**
 
-The image is a string of the form "IMG:/path/to/image.png". It specifies the path to a image file to be shown as icon at the left of the entry. If the path does not begin with "/", "./" or "../", the file is searched on the paths specified in the **ICONPATH** environment variable. 
+> Selects the last item in the menu.
 
-The label is the string that will be shown as a item in the menu. An item without label is considered a separator and is drawn as a thin line in the menu separating the item above from the item below. 
+**Esc**
 
-The output is the string that will be output after selecting the item. If an item does not have an output, its label is used as its output. 
+> Go to the menu above in the hierarchy or exit
+> **xmenu**.
 
-The newline terminates the item specification. 
+**Home**
 
-If the argument _title_ is given, the title of the menu window is set to it. 
+> Selects the first item in the menu.
 
-## USAGE
+**Left**
 
-**xmenu** is controlled by the mouse, but can also be controlled by the keyboard. Items can be selected using the arrow keys, Tab (with and without Shift), Home, End, Enter and Esc, and 1-9 keys. Items can also be selected by typing the first several characters in it. 
-* **Home** 
+> Go to the menu above in the hierarchy.
 
-  Select the first item in the menu. 
-* **End** 
+**Right**, **Enter**
 
-  Select the last item in the menu. 
-* **Down** 
+> Select the highlighted item.
 
-  Cycle through the items in the regular direction. 
-* **Tab** 
+**Shift-Tab**
 
-  Cycle through the items in the regular direction. When the type-to-select feature is active, cycle through matching items instead. 
-* **Up** 
+> Cycle through the items in the reverse direction.
+> When the type-to-select feature is active, cycle through matching items instead.
 
-  Cycle through the items in the reverse direction. 
-* **Shift-Tab** 
+**Tab**
 
-  Cycle through the items in the reverse direction. When the type-to-select feature is active, cycle through matching items instead. 
-* **Right** ,  **Enter** 
+> Cycle through the items in the regular direction.
+> When the type-to-select feature is active, cycle through matching items instead.
 
-  Select the highlighted item. 
-* **Left** 
+**Up**
 
-  Go to the menu above. 
-* **Esc** 
+> Cycle through the items in the reverse direction.
 
-  Go to the menu above or exit xmenu. 
+Additional key bindings can be set at compile time by changing the
+*config.h*
+file.
 
-**xmenu** features the type-to-select selecting style, where typing a string will select the first item matching it. 
+# RESOURCES
 
-Additional key bindings can be set at compile time by changing the **config.h** file. 
+**xmenu**
+understands the following X resources.
+They must be prefixed with either the
+"**XMenu**"
+class, or the name given with the
+**-N**
+command-line option, followed by a period.
 
-## RESOURCES
+**activeBackground**
 
-**** xmenu understands the following X resources. 
-* **xmenu.font** 
+> The backround color of selected items in the menu.
 
-  The font in which the labels should be drawn. Multiple fonts can be added as fallback fonts; they must be separated by a comma. 
-* **xmenu.background** 
+**activeForeground**
 
-  The background color of non-selected items in the menu. 
-* **xmenu.foreground** 
+> The color of the label text of selected items in the menu.
 
-  The color of the label text of non-selected items in the menu. 
-* **xmenu.selbackground** 
+**alignment**
 
-  The background color of selected items in the menu. 
-* **xmenu.selforeground** 
+> If set to
+> "**left**",
+> "**center**",
+> or
+> "**right**",
+> text is aligned to the left, center, or right of the menu, respectively.
+> By default, text is aligned to the left.
 
-  The color of the label text of selected items in the menu. 
-* **xmenu.border** 
+**background**
 
-  The color of the border around the menu. 
-* **xmenu.separator** 
+> The background color of non-selected items in the menu.
 
-  The color of the separator between items in the menu. 
-* **xmenu.gap** 
+**borderColor**
 
-  The gap, in pixels, between the menus. 
-* **xmenu.width** 
+> The color of the border around the menu.
 
-  The minimum width, in pixels, of the items in the menu. 
-* **xmenu.height** 
+**borderWidth**
 
-  The size in pixels of the height of a single menu item. 
-* **xmenu.borderWidth** 
+> The size in pixels of the border around the menu.
 
-  The size in pixels of the border around the menu. 
-* **xmenu.separatorWidth** 
+**faceName**
 
-  The size in pixels of the item separator. 
-* **xmenu.alignment** 
+> Font for drawing text.
+> If the value is prefixed with
+> "**xft:**"
+> (case insensitive), then
+> **xmenu**
+> uses the
+> Xft(3)
+> library for drawing text;
+> and fallback fonts can be specified by delimiting the fonts with commas.
+> If the value is prefixed with
+> "**x:**"
+> or
+> "**x11:**"
+> (case insensitive), then
+> **xmenu**
+> uses the X11 library for drawing text.
 
-  If set to ****left**** , ****center**** , or ****right**** , text is aligned to the left, center, or right of the menu, respectively. By default, text is aligned to the left. 
-* **xmenu.maxItems** 
+**faceSize**
 
-  Maximum number of items to be displayed in a menu. If more a menu has more than this number of items, they will be scrolled with arrow buttons. 
+> The size, in points of the font.
+> This only affects
+> Xft(3)
+> fonts.
 
-## ENVIRONMENT
+**foreground**
 
-The following environment variables affect the execution of **pmenu**. 
-* **DISPLAY** 
+> The color of the label text of non-selected items in the menu.
 
-  The display to start **pmenu** on. 
-* **ICONPATH** 
+**gap**
 
-  A colon-separated list of directories used to search for the location of image files. 
+> The gap, in pixels, between the menus.
 
-## EXAMPLES
+**maxItems**
 
-The following script illustrates the use of **xmenu**. The output is redirected to _sh_(1), creating a command to be run by the shell. 
+> Maximum number of items to be displayed in a menu.
+> If a menu has more than this number of items, they will be scrolled with arrow buttons.
 
+**opacity**
 
-```
-#!/bin/sh
+> Background opacity as a floating point number between 0.0 and 1.0 inclusive.
 
-xmenu <<EOF | sh &
-Applications
-	IMG:./web.png	Web Browser	firefox
-	IMG:./gimp.png	Image editor	gimp
-Terminal (xterm)				xterm
-Terminal (urxvt)				urxvt
-Terminal (st)					st
+**separatorColor**
 
-Shutdown						poweroff
-Reboot						reboot
-EOF
-```
+> The color of the separator between items in the menu.
 
+**shadowThickness**
 
-For example, by selecting “Applications”, a new menu will appear. Selecting “Web Browser” in the new menu opens firefox. 
+> The size in pixels of the Motif-like 3D relief.
 
-## SEE ALSO
+**tearOff**
 
-_dmenu_(1), _9menu_(1), _thingmenu_(1) 
+> If set to
+> "**True**",
+> "**On**",
+> or
+> "**Enable**",
+> creates a dashed line on the top of each non-windowed menu to tear them off into a new windowed menu.
+
+**topShadowColor**, **middleShadowColor**, **bottomShadowColor**
+
+> The color of the top/light, middle and bottom/dark parts of the Motif-like 3D relief.
+> Setting these resources override
+> **background**
+> and
+> **separateColor**.
+
+# ENVIRONMENT
+
+The following environment variables affect the execution of
+**xmenu**.
+
+`DISPLAY`
+
+> The display to start
+> **xmenu**
+> on.
+
+`ICONPATH`
+
+> A colon-separated list of directories used to search for the location of image files.
+
+# EXAMPLES
+
+The following script illustrates the use of
+**xmenu**.
+The output is redirected to
+sh(1),
+creating a command to be run by the shell.
+
+	$!/bin/sh
+	
+	xmenu <<EOF | sh &
+	Applications
+		IMG:./web.png	Web Browser	firefox
+		IMG:./gimp.png	Image Editor	gimp
+	Terminal (xterm)			xterm
+	Terminal (urxvt)			urxvt
+	Terminal (st)				st
+	
+	Shutdown				poweroff
+	Reboot					reboot
+	EOF
+
+For example, by selecting "Applications", a new menu will appear.
+Selecting "Web Browser" in the new menu opens firefox.
+
+# SEE ALSO
+
+xclickroot(1),
+X(7)
+
+UNIX - July 9, 2023
